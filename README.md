@@ -173,3 +173,13 @@ The following tests were performed:
 ## 10. Conclusion
 
 The Campus Maintenance Tracker REST API successfully provides a way to create, retrieve, filter, and update campus maintenance requests. Flask handles the API operations, and MySQL stores the records permanently.
+
+
+## Homepage and Dashboard
+
+![alt text](<Screenshot 2026-12-12 162248.png>)
+
+## Maintenance Requests Table
+
+
+![alt text](<Screenshot 2026-12-12 162841.png>)
