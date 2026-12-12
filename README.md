@@ -13,8 +13,8 @@ This project helps students report campus maintenance issues such as broken fans
 - Postman
 
 ## Database Details
-- Database: `campus_maintenance`
-- Table: `maintenance_requests`
+- Database: campus_maintenance
+- Table: maintenance_requests
 
 ## API Features
 - Create maintenance requests
