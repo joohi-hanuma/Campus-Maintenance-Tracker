@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Maintenance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="flower-rain" aria-hidden="true"></div>
+    <header class="header">
+        <div class="logo">CampusFix</div>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#submit">Submit Request</a>
+            <a href="#requests">Manage Requests</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section id="dashboard">
+            <h1>Campus Maintenance Dashboard</h1>
+            <p class="subtitle">Manage and track campus maintenance requests.</p>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Requests</h3>
+                    <p id="totalCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Open</h3>
+                    <p id="openCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>In Progress</h3>
+                    <p id="progressCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Resolved</h3>
+                    <p id="resolvedCount">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="submit" class="panel">
+            <h2>Submit Maintenance Request</h2>
+
+            <form id="requestForm">
+                <label for="location">Location</label>
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Example: Block B, Room 204"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="description">Problem Description</label>
+                <textarea
+                    id="description"
+                    placeholder="Describe the maintenance problem..."
+                    maxlength="255"
+                    required
+                ></textarea>
+
+                <button type="submit">Submit Request</button>
+            </form>
+
+            <p id="formMessage"></p>
+        </section>
+
+        <section id="requests" class="panel">
+            <h2>Maintenance Requests</h2>
+
+            <label for="statusFilter">Filter by Status</label>
+            <select id="statusFilter">
+                <option value="all">All Requests</option>
+                <option value="open">Open</option>
+                <option value="in_progress">In Progress</option>
+                <option value="resolved">Resolved</option>
+            </select>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Location</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="requestTable">
+                        <tr>
+                            <td colspan="5">Loading requests...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Campus Maintenance Tracker | 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
