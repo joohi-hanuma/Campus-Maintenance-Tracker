@@ -1,6 +1,33 @@
 
 const API_URL = "/requests";
 
+// Handle API responses safely
+async function handleResponse(response) {
+    const responseText = await response.text();
+
+    let result;
+
+    try {
+        result = JSON.parse(responseText);
+    } catch (error) {
+        console.error("Invalid server response:", responseText);
+        console.error("HTTP Status:", response.status);
+
+        throw new Error(
+            `Server returned an invalid response (HTTP ${response.status}). Check Railway deployment logs.`
+        );
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            result.error || `Request failed with status ${response.status}`
+        );
+    }
+
+    return result;
+}
+
+
 // Load all maintenance requests
 async function loadRequests() {
     const table = document.getElementById("requestTable");
@@ -8,11 +35,7 @@ async function loadRequests() {
     try {
         const response = await fetch(API_URL);
 
-        if (!response.ok) {
-            throw new Error("Unable to load requests");
-        }
-
-        const requests = await response.json();
+        const requests = await handleResponse(response);
 
         // Update dashboard counts
         document.getElementById("totalCount").textContent =
@@ -64,17 +87,17 @@ async function loadRequests() {
             descriptionCell.textContent = request.description;
 
             const statusCell = document.createElement("td");
-
             const statusBadge = document.createElement("span");
 
-            statusBadge.className = `status-badge ${request.status}`;
+            statusBadge.className =
+                `status-badge ${request.status}`;
 
-            statusBadge.textContent = request.status.replace("_", " ");
+            statusBadge.textContent =
+                request.status.replace("_", " ");
 
             statusCell.appendChild(statusBadge);
 
             const actionCell = document.createElement("td");
-
             const statusSelect = document.createElement("select");
 
             const statuses = [
@@ -85,6 +108,7 @@ async function loadRequests() {
 
             statuses.forEach(status => {
                 const option = document.createElement("option");
+
                 option.value = status.value;
                 option.textContent = status.label;
 
@@ -116,7 +140,7 @@ async function loadRequests() {
         });
 
     } catch (error) {
-        console.error(error);
+        console.error("Load requests error:", error);
 
         table.replaceChildren();
 
@@ -144,7 +168,8 @@ document.getElementById("requestForm")
         const description =
             document.getElementById("description").value.trim();
 
-        const message = document.getElementById("formMessage");
+        const message =
+            document.getElementById("formMessage");
 
         try {
             const response = await fetch(API_URL, {
@@ -158,11 +183,9 @@ document.getElementById("requestForm")
                 })
             });
 
-            const result = await response.json();
+            const result = await handleResponse(response);
 
-            if (!response.ok) {
-                throw new Error(result.error || "Request failed");
-            }
+            console.log("Request submitted:", result);
 
             message.textContent =
                 "Maintenance request submitted successfully!";
@@ -176,6 +199,8 @@ document.getElementById("requestForm")
             await loadRequests();
 
         } catch (error) {
+            console.error("Submit request error:", error);
+
             message.textContent = error.message;
             message.style.color = "red";
         }
@@ -199,24 +224,25 @@ async function updateStatus(requestId, newStatus) {
             }
         );
 
-        const result = await response.json();
+        const result = await handleResponse(response);
 
-        if (!response.ok) {
-            throw new Error(result.error || "Status update failed");
-        }
+        console.log("Status updated:", result);
 
         alert("Request status updated successfully!");
 
         await loadRequests();
 
     } catch (error) {
+        console.error("Update status error:", error);
+
         alert(error.message);
+
         await loadRequests();
     }
 }
 
 
-// Filter requests
+// Filter maintenance requests
 document.getElementById("statusFilter")
     .addEventListener("change", loadRequests);
 
@@ -224,22 +250,26 @@ document.getElementById("statusFilter")
 // Load requests when website opens
 document.addEventListener("DOMContentLoaded", loadRequests);
 
+
 // Create falling flower decorations
 const flowerContainer = document.querySelector(".flower-rain");
 
 const flowerSymbols = ["🌸", "🌷", "✿", "❀", "🌼"];
 
-for (let i = 0; i < 22; i++) {
-    const flower = document.createElement("span");
+if (flowerContainer) {
+    for (let i = 0; i < 22; i++) {
+        const flower = document.createElement("span");
 
-    flower.className = "flower-petal";
-    flower.textContent =
-        flowerSymbols[Math.floor(Math.random() * flowerSymbols.length)];
+        flower.className = "flower-petal";
 
-    flower.style.left = Math.random() * 100 + "vw";
-    flower.style.fontSize = (12 + Math.random() * 13) + "px";
-    flower.style.animationDuration = (9 + Math.random() * 12) + "s";
-    flower.style.animationDelay = -(Math.random() * 20) + "s";
+        flower.textContent =
+            flowerSymbols[Math.floor(Math.random() * flowerSymbols.length)];
 
-    flowerContainer.appendChild(flower);
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.fontSize = (12 + Math.random() * 13) + "px";
+        flower.style.animationDuration = (9 + Math.random() * 12) + "s";
+        flower.style.animationDelay = -(Math.random() * 20) + "s";
+
+        flowerContainer.appendChild(flower);
+    }
 }
