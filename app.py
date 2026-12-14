@@ -6,7 +6,7 @@ from update import update_bp
 
 app = Flask(
     __name__,
-    static_folder="frontend",
+    static_folder="Frontend",
     static_url_path=""
 )
 
