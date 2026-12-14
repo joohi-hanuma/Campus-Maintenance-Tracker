@@ -21,6 +21,5 @@ app.register_blueprint(update_bp)
 def home():
     return app.send_static_file("index.html")
 
-
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=False)
